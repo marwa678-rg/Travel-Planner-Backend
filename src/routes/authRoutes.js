@@ -1,10 +1,14 @@
 
 const express = require("express");
 const { authMiddleware } = require("../middlewares/authMiddleware");
-
+const {register,verifyOtp,login,resendOtp,forgotPassword,resetPassword,
+  myInfo
+}=require("../controllers/authControllers");
 
 
 const router = express.Router();
+
+
 //Todo:Register
 router.post("/register",register)
 

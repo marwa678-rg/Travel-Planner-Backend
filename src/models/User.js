@@ -9,6 +9,11 @@ const userSchema = new mongoose.Schema({
 
   //_________________Profile___________________
   name:{type:String,minLength:2,maxLength:30,required:true},
+  avatar:{type:String,default:""},
+  bio:{type:String,maxlength:200},
+  location:{type:String,maxlength:50},
+  preferences:{type:[String],default:[]},
+
   
 //_________________verification____________________
 isVerify:{type:Boolean,default:false},
@@ -21,7 +26,7 @@ otpRequestCount:{type:Number,default:0},
 resetPasswordToken:{type:String},
 resetPasswordExpires:{type:Date},
 
-});
+},{timestamps:true});
 
-const User = mongoose.model("User ", userSchema);
+const User = mongoose.model("User",userSchema);
 module.exports ={User};
